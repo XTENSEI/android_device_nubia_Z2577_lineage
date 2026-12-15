@@ -126,10 +126,6 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
-# Symlinks
-PRODUCT_PACKAGES += \
-    vendor_lib_modules
-
 # Rootdir
 PRODUCT_PACKAGES += \
     init.environ.rc
