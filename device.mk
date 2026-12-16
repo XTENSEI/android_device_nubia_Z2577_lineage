@@ -142,9 +142,11 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_PACKAGES += \
     init.environ.rc
 
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/bin/z2577-bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/z2577-bootlog.sh \
     $(LOCAL_PATH)/rootdir/etc/init.z2577-logging.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.z2577-logging.rc
+endif
 
 # Recovery USB
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
