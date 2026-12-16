@@ -142,6 +142,10 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_PACKAGES += \
     init.environ.rc
 
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/bin/z2577-bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/z2577-bootlog.sh \
+    $(LOCAL_PATH)/rootdir/etc/init.z2577-logging.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.z2577-logging.rc
+
 # Recovery USB
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.recovery.usb.vid=18D1 \

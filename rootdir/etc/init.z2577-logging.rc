@@ -1,0 +1,11 @@
+# Boot log capture
+
+service z2577_bootlog /system/bin/sh /system/bin/z2577-bootlog.sh
+    class core
+    user root
+    group root system log
+    oneshot
+    disabled
+
+on post-fs-data
+    start z2577_bootlog
