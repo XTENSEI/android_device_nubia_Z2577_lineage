@@ -4,6 +4,7 @@ service z2577_bootlog /system/bin/sh /system/bin/z2577-bootlog.sh
     class core
     user root
     group root system log
+    seclabel u:r:shell:s0
     oneshot
     disabled
 
@@ -28,8 +29,14 @@ on fs
 on post-fs
     write /metadata/z2577-bootlog/stage-06-post-fs ok
 
+on late-fs
+    write /metadata/z2577-bootlog/stage-07-late-fs ok
+
 on post-fs-data
-    write /metadata/z2577-bootlog/stage-07-post-fs-data ok
+    write /metadata/z2577-bootlog/stage-08-post-fs-data ok
+
+on zygote-start
+    write /metadata/z2577-bootlog/stage-09-zygote-start ok
 
 on boot
-    write /metadata/z2577-bootlog/stage-08-boot ok
+    write /metadata/z2577-bootlog/stage-10-boot ok
