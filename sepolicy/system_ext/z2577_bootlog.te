@@ -1,0 +1,16 @@
+# Boot log capture
+
+type z2577_bootlog_file, file_type;
+
+allow init z2577_bootlog_file:dir { getattr search open read write create add_name remove_name setattr };
+allow init z2577_bootlog_file:file { getattr open read write create unlink setattr };
+
+allow shell z2577_bootlog_file:dir { getattr search open read write create add_name remove_name setattr };
+allow shell z2577_bootlog_file:file { getattr open read write create unlink setattr };
+allow shell metadata_file:dir { getattr search open read write create add_name remove_name setattr };
+allow shell metadata_file:file { getattr open read write create unlink setattr };
+
+allow shell kernel:system syslog_read;
+allow shell kmsg_device:chr_file { getattr open read };
+allow shell pstorefs:dir search;
+allow shell pstorefs:file { getattr open read };

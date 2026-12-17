@@ -212,6 +212,9 @@ VENDOR_SECURITY_PATCH := 2026-05-05
 # Sepolicy
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext
+endif
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Display

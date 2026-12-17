@@ -1,0 +1,2 @@
+# Boot log capture
+/metadata/z2577-bootlog(/.*)?    u:object_r:z2577_bootlog_file:s0

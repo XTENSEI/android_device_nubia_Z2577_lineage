@@ -9,6 +9,7 @@ service z2577_bootlog /system/bin/sh /system/bin/z2577-bootlog.sh
 
 on early-init
     mkdir /metadata/z2577-bootlog 0775 root system
+    restorecon_recursive /metadata/z2577-bootlog
     write /metadata/z2577-bootlog/stage-01-early-init ok
 
 on init
