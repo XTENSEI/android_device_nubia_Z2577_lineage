@@ -7,5 +7,28 @@ service z2577_bootlog /system/bin/sh /system/bin/z2577-bootlog.sh
     oneshot
     disabled
 
-on post-fs-data
+on early-init
+    mkdir /metadata/z2577-bootlog 0775 root system
+    write /metadata/z2577-bootlog/stage-01-early-init ok
+
+on init
+    write /metadata/z2577-bootlog/stage-02-init ok
+
+on late-init
+    write /metadata/z2577-bootlog/stage-03-late-init ok
     start z2577_bootlog
+
+on early-fs
+    write /metadata/z2577-bootlog/stage-04-early-fs ok
+
+on fs
+    write /metadata/z2577-bootlog/stage-05-fs ok
+
+on post-fs
+    write /metadata/z2577-bootlog/stage-06-post-fs ok
+
+on post-fs-data
+    write /metadata/z2577-bootlog/stage-07-post-fs-data ok
+
+on boot
+    write /metadata/z2577-bootlog/stage-08-boot ok
