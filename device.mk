@@ -53,6 +53,10 @@ PRODUCT_PACKAGES += \
 # Audio, CAS, composer and OMX
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
+    android.hardware.audio@7.1-impl \
+    android.hardware.audio.effect@7.0-impl \
+    audio.r_submix.default \
+    audio.usb.default \
     android.hardware.cas@1.2-service \
     android.hardware.graphics.composer@2.4-service \
     android.hardware.media.omx@1.0-service
@@ -65,7 +69,10 @@ PRODUCT_PACKAGES += \
 # HIDL
 PRODUCT_PACKAGES += \
     android.hidl.allocator@1.0-service \
-    hwservicemanager
+    android.hidl.memory@1.0-impl \
+    hwservicemanager \
+    vndservice \
+    vndservicemanager
 
 # Wi-Fi daemons
 PRODUCT_PACKAGES += \
